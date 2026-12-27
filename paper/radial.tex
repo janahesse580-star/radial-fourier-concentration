@@ -1,0 +1,1646 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Sharp prefactors in radial Fourier concentration and a bound for the volume of the negative set},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Radial Fourier concentration and the negative set}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ai}{Ai}
+\DeclareMathOperator{\Bi}{Bi}
+\newcommand{\cH}{\mathbb H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ee}{{\boldsymbol{\epsilon}}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\ddisk}{\mathbb D}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ri}{\mathrm i}
+\newcommand{\imag}{\operatorname{Im}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\wh}{\widehat h}
+\newcommand{\ol}{\overline}
+\newcommand{\qedref}[1]{\eqref{#1}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad HARMONIC ANALYSIS
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Sharp prefactors in radial Fourier\\ concentration and a bound for the\\ volume of the negative set\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+Let $G$ be Catalan's constant and $\kappa=2G/\pi-(\log 2)/2$.
+For the Fourier phase $-2\pi i x\cdot\xi$, we show that the supremum
+of $\|h\|_2^2/(\|h\|_1\|\widehat h\|_1)$ over radial functions in
+dimension $n$ is asymptotic to $C n^{-1}e^{-\kappa n}$, with an explicit
+$C=36.8735216\ldots$. Requiring $h$ and $\widehat h$ to be nonnegative
+multiplies $C$ by $4/\pi^2$. The exponential rate is due to Edwin.
+We determine the sharp constants by suppressing higher harmonics of
+the radial mass and constructing functions with prescribed boundary
+modulus. We also give an entropy constraint on near extremizers, sharp
+second-moment tradeoffs and estimates for truncated inverse powers.
+A separate argument gives an Airy correction for the equivalent
+radius of the entire negative set of a real radial function, with
+no last-sign assumption.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Introduction}\label{sec:intro}
+We use
+\[
+ \wh(\xi)=\int_{\R^n}h(x)e^{-2\pi i x\cdot\xi}\,\dd x,\qquad
+ \lambda=n/2,\qquad \tau=2/\pi,
+\]\[
+ G=\int_0^1\frac{\arctan s}{s}\,\dd s,\qquad
+ \kappa=\tau G-\tfrac12\log 2 .
+\]
+We assume throughout that both $h$ and $\wh$ belong to $L^1$,
+and use their continuous representatives. They are bounded and
+square integrable. Functions can be complex unless otherwise
+specified. Write $h_0=h$ and $h_1=\wh$. Given
+$\ee=(\epsilon_0,\epsilon_1)\in\{0,1\}^2$, impose $h_i\ge0$
+pointwise whenever $\epsilon_i=1$. A zero flag leaves the sign free.
+Let
+\[
+ \Xi_n^\ee=\sup_{0\ne h\ \mathrm{radial}}
+       \frac{\norm{h}_2^2}{\norm{h}_1\norm{\wh}_1}
+\]
+under these sign conditions.
+
+\begin{theorem}[Radial Fourier quotient]\label{th:quot}
+For each choice of signs,
+\[
+ \Xi_n^\ee \sim
+ \frac{K_1^2}{\sqrt{\tau(1-\tau)}}\,
+           \tau^{\epsilon_0+\epsilon_1}\frac{e^{-\kappa n}}{n}.
+\]
+Here $K_1$ is given by the convergent integral in \eqref{eq:const}.
+The constants multiplying $n^{-1}e^{-\kappa n}$ are approximately
+$36.873521636$ without sign constraints and $14.944275429$
+with both. The same asymptotic holds for real radial Schwartz
+functions, and when the flags agree we may also impose $\wh=h$.
+\end{theorem}
+
+When both flags are one, $\norm{\wh}_1=h(0)$. Hence after fixing
+$\int h=1$ this is also the sharp asymptotic for $\int h^2/h(0)$
+among radial nonnegative positive definite densities. Indeed positivity
+of the transform implies positive definiteness by Fourier inversion.
+Conversely, for a continuous integrable positive definite function,
+testing against a modulated indicator of a cube and increasing its
+side length gives $\wh\ge0$ by the overlap formula. Pairing $\wh$
+with Gaussians increasing to one then gives $\int\wh=h(0)$.
+
+\subsection{A Gaussian test}
+For $\real z>0$ put
+\begin{equation}\label{eq:pot}
+ C(z)=\tau\int_0^z\frac{\arctan w}{w}\,\dd w,\qquad
+ F_h(z)=\int_{\R^n}h(x)e^{-\pi z|x|^2}\,\dd x,\qquad
+ P_h(z)=e^{\lambda C(z)}F_h(z).
+\end{equation}
+The branch is real on the positive real axis. For $0<v<1$ define
+\[
+ \varphi(v)=\tau\int_0^v\frac{\operatorname{arctanh}s}{s}\,\dd s,
+ \qquad T(v)=\varphi'(v)=\tau\frac{\operatorname{arctanh}v}{v},
+ \qquad \sigma(v)=\varphi''(v).
+\]
+The increasing function $T$ maps $(0,1)$ onto $(\tau,\infty)$.
+For $a>0$ use
+\[
+ j(a,v)=\frac{2a}{\pi(a^2+v^2)},\qquad
+ m(a)=\int_0^1 j(a,v)\,\dd v=\tau\arctan(1/a),\qquad
+ w(a,v)=\frac{m(a)\sqrt{\sigma(v)}}{j(a,v)} .
+\]
+Write $a_0=a$, $a_1=1/a$, and use $m_i,j_i,w_i$ with a side index
+$i\in\{0,1\}$ as shorthand for $m(a_i),j(a_i,\cdot),w(a_i,\cdot)$ when the
+test point is understood. In particular $m_0+m_1=1$.
+Set
+\begin{equation}\label{eq:const}
+ \begin{aligned}
+ L_a&=\sum_{i=0}^1\int_0^1j_i(v)\log w_i(v)\,\dd v,\qquad
+ K_a=\sqrt{2\pi}\,\frac{\pi}{4} e^{-L_a},\\
+ c_i&=\begin{cases}\pi/4&\epsilon_i=0,\\1/2&\epsilon_i=1,\end{cases}
+ \qquad \K_a^\ee=\sqrt{2\pi}\,e^{-L_a}c_0^{m_0}c_1^{m_1}
+            =K_a\tau^{m_0\epsilon_0+m_1\epsilon_1}.
+ \end{aligned}
+\end{equation}
+The estimates $\sigma(v)\asymp v$ near zero and
+$\sigma(v)\asymp(1-v)^{-1}$ near one ensure convergence.
+
+\begin{theorem}[Exact Gaussian constant]\label{th:Gauss}
+For each fixed $a>0$,
+\begin{equation}\label{eq:Glim}
+ \lim_{n\to\infty}\ \sup_{\norm{h}_1,\norm{\wh}_1\le1}
+       \sqrt\lambda\,|P_h(a)|=\K_a^\ee .
+\end{equation}
+The supremum uses the indicated sign constraints and needs no radial
+assumption. One obtains the same limit with both norms equal to one
+and $h$ real, radial and Schwartz. If $a=1$ and the two flags agree,
+one may additionally require $\wh=h$.
+\end{theorem}
+
+The power of $n$ in Theorem~\ref{th:quot} arises from two copies
+of the factor $\lambda^{-1/2}$ in \eqref{eq:Glim}. A triangle
+inequality at the stationary points of the boundary integral would
+miss the constants $c_i$. Instead the same functions that occur in the
+integral also satisfy analytic bounds away from the boundary. These
+bounds suppress all fixed higher harmonics of its oscillating phase.
+For lower bounds with a sign restriction we have to dominate oscillations
+on one or both sides without spending extra mass far from the stationary
+points. A positive primitive of an Airy function controls the transition,
+while a relative estimate controls arbitrarily small radii.
+
+\subsection{Other results and earlier work}
+The general norm problem is related to the uncertainty inequalities
+of Wigderson and Wigderson \cite{WW} and Costa Dias, Luef and Prata
+\cite{DLP}. Edwin \cite[Theorem 1.5]{Ed1} proves the upper bound
+$(2/e)^{n/2}$ without radial symmetry. For the real radial quotient,
+Edwin \cite[Theorem 1.4]{Ed2} determines the exponent $\kappa$ with
+bounds $c n^{-2}e^{-\kappa n}$ and $C' n^{1/2}e^{-\kappa n}$.
+His lower bound already uses the base outer function of our proof.
+Indeed, in the disk coordinate of \cite[Section 4]{Ed2}, removing
+the elementary factor $1-\zeta$ and taking
+$z=(1-\zeta)/(1+\zeta)$ gives boundary modulus
+$\min(1,|z|^{-1})$. The outer function positive on the real diameter
+is $e^{-C(z)}$, as also follows from Section~\ref{sec:basic}.
+Our disk coordinate below has the opposite sign. The refinement here
+is the sharp polynomial factor and constant, including the exact cost
+of sign and moment constraints. We obtain no such asymptotic for the
+quotient of a general nonradial function.
+
+Section~\ref{sec:upper} proves the Gaussian upper bound with an
+explicit relative entropy loss for a prescribed limiting distribution
+of radii. Sections~\ref{sec:lower}--\ref{sec:achieve} give the
+construction. Sections~\ref{sec:powers} and \ref{sec:budgets}
+deduce sharp constants for power integrals, inner balls, truncated
+inverse powers and second-moment budgets. Finally,
+Section~\ref{sec:negative} treats the total volume of the negative set.
+It uses the same half-plane estimates on a different scale. We give
+the precise relation to the sign uncertainty results of
+\cite{CG,GOR,OAI,Lewis,Xu} and to the radial case of
+\cite[Problem 1.5]{Ed2} there. No identification of a positive
+definite function with the pair correlation of a packing is used.
+
+All limits are through integer dimensions. Thus $\lambda$ may be
+a half-integer. Parameters are fixed unless a uniform range or an
+order of limits is specified.
+
+\section{The Gaussian transform in a half-plane}\label{sec:basic}
+The map $t=\pi|x|^2$ pushes Lebesgue measure forward to
+\[
+ H_\lambda(t)\,\dd t=\frac{t^{\lambda-1}}{\Gamma(\lambda)}\,\dd t
+ \quad(t>0).
+\]
+Write $\nu_h(t)\,\dd t$ for the pushforward of $h(x)\,\dd x$,
+extended by zero for $t<0$. Then $\norm{\nu_h}_1\le\norm{h}_1$,
+with equality for radial $h$, and $F_h$ is the Laplace transform of
+$\nu_h$. We use the one-dimensional Fourier phase $-iyt$ on this
+coordinate, with inverse factor $1/(2\pi)$.
+
+The Gaussian Fourier formula gives
+$F_h(z)=z^{-\lambda}F_{\wh}(1/z)$ on $\cH=\{\real z>0\}$.
+Differentiation on the real axis and analytic continuation give
+\begin{equation}\label{eq:recip}
+ C(z)-C(1/z)=\log z,\qquad P_h(z)=P_{\wh}(1/z).
+\end{equation}
+We use the principal logarithm. The derivative of $C$ has only
+logarithmic singularities at $\pm i$, so $C$ extends continuously
+to the finite boundary. For $|y|<1$ we have $C(iy)=i\varphi(y)$,
+where $\varphi$ is extended by oddness. Thus by \eqref{eq:recip}
+\[
+ \real C(iy)=\log^+|y|,\qquad
+ C(z)=\log z+O(|z|^{-1})\quad (|z|\longrightarrow\infty).
+\]
+The real part of $C(x+iy)$ is strictly increasing in $|y|$ for
+$x>0$. In fact
+\[
+ C'(z)=\tau\int_0^1\frac{\dd s}{1+s^2z^2}
+\]
+has strictly negative imaginary part in the first quadrant. Since
+$C(x)>0$, this and reciprocity imply $\real C(z)\ge\log^+|z|$.
+For completeness, $\real(C(z)-\log(1+z))$ is bounded harmonic and
+is recovered from its continuous boundary data by Poisson integration.
+The same is true of $\log|1+z|$ with its integrable logarithmic
+boundary values, by the disk map and radial approximation to
+$\log|1-\zeta|$. This proves the outer-function identification
+used in the introduction.
+
+For both norms at most one the two Gaussian representations give
+$|F_h(z)|\le\min(1,|z|^{-\lambda})$ on the closed half-plane.
+On the imaginary axis $|P_h|\le1$, while on large semicircles
+$|P_h|\le e^{O(\lambda/|z|)}$. At fixed $\lambda$, the maximum
+principle therefore gives
+\begin{equation}\label{eq:HP}
+ |P_h|\le1\quad\text{on }\cH.
+\end{equation}
+For $\lambda>1$ the boundary estimate implies $\norm{\nu_h}_\infty
+\le(1+1/(\lambda-1))/\pi$ and, by inversion of $e^{-xt}\nu_h(t)$,
+\begin{equation}\label{eq:inv}
+ \nu_h(t)=\frac1{2\pi}\int_\R F_h(x+iy)e^{(x+iy)t}\,\dd y
+ \qquad(x\ge0).
+\end{equation}
+
+\begin{lemma}[Interior estimate]\label{lem:interior}
+For any compact subset $E\subset\cH$ there is a constant $C_E$
+such that
+\[
+  \sup_{z\in E}\sqrt{\lambda}\,|P_h(z)|\le C_E
+\]
+whenever $\norm{h}_1,\norm{\wh}_1\le1$. The same holds for each
+fixed derivative, with its own constant.
+\end{lemma}
+\begin{proof}
+Take $W(z)=z/(1+z)^2$, so $W(1/z)=W(z)$. Apply the Poisson
+formula to the bounded holomorphic function $WP_h$ at $x+iy_0$.
+On $|y|>1$ substitute $v=-1/y$ and apply \eqref{eq:recip}.
+The two resulting integrals have the form
+\[
+ \int_{-1}^1 B(v)e^{i\lambda\varphi(v)}F_{h_i}(iv)\,\dd v ,
+\]
+where $B(v)$ equals $W(iv)$ times respectively
+\[
+ \frac{x}{\pi(x^2+(v-y_0)^2)},\qquad
+ \frac{x}{\pi(x^2v^2+(1+y_0 v)^2)} .
+\]
+Uniformly on $E$, $|B(v)|\le C_E |v|$ and $|B'(v)|\le C_E$.
+Expand $F_{h_i}(iv)$ as a Fourier integral of total variation at
+most one. It suffices to bound the oscillatory integral with phase
+$\lambda\varphi(v)-tv$ uniformly in $t$.
+
+On $r/2\le v\le r\le1$, its second derivative is at least
+$c\lambda r$ since $\sigma(v)\ge 2\tau v/3$ by the power series.
+The same absolute bound holds with opposite sign for negative $v$.
+The second derivative estimate gives a bound $C_E r/\sqrt{\lambda r}$
+on each such interval. Indeed, the interval where the first derivative
+has modulus at most $\sqrt{\lambda r}$ has length $O((\lambda r)^{-1/2})$,
+and integration by parts on either side uses monotonicity of the first
+derivative and the amplitude's supremum plus total variation.
+One may truncate at the singular endpoint first. Summing over
+$r=2^{-j}$, $j\ge0$, and dividing by $W$ proves the lemma.
+Cauchy's estimates on slightly larger compact sets give the derivative
+assertion.
+\end{proof}
+
+\paragraph{Normalization.}
+For $A=\norm{h}_1>0$ and $D=\norm{\wh}_1$, put
+$\ell=(A/D)^{1/n}$. The function $x\mapsto h(\ell x)/D$
+has both norms one and preserves the sign constraints. It leaves
+the quotient in Theorem~\ref{th:quot} invariant. For an individual
+Gaussian test we will account separately for the small displacement
+of its evaluation point under this change of scale.
+
+\section{Higher harmonics and stationary phase}\label{sec:harm}
+Write $v(u)=T^{-1}(u)$ for $u>\tau$, and put
+\[
+ S(u)=\varphi(v(u))-uv(u),\qquad S'(u)=-v(u).
+\]
+For $0\le u\le\tau$ set $v(u)=0$. Phase expressions with amplitude
+supported in $u>\tau$ are always extended by zero off the support.
+
+\begin{lemma}[Suppression of fixed harmonics]\label{lem:harm}
+For $B\in C_c^\infty((\tau,\infty))$ and each fixed integer
+$|k|\ge2$,
+\[
+ \int_0^\infty B(t/\lambda)e^{ik\lambda S(t/\lambda)}
+                   \nu_h(t)\,\dd t=o(1)
+\]
+uniformly over both norm bounds. The same holds for $\nu_{\wh}$.
+\end{lemma}
+\begin{proof}
+A finite smooth partition lets us assume that there is $0<r<1$
+with
+\[
+ \max_{\supp B}v(u)<r<|k|\min_{\supp B}v(u).
+\]
+Thus $T(r)>\max_{\supp B}u=:U$. Set $x=A\log\lambda/\lambda$,
+choosing $A>0$ with $A(T(r)-U)>2$.
+Use \eqref{eq:inv}, then change variables $t=\lambda u$. The integral
+in the lemma equals
+\[
+ \frac{\lambda}{2\pi}\int_\R F_h(x+iy)
+       \left(\int B(u)e^{\lambda xu}
+          e^{i\lambda(k S(u)+yu)}\,\dd u\right)\dd y .
+\]
+When $|y|<r$ the derivative of the inner phase divided by $\lambda$
+is bounded away from zero. Integrating by parts $N$ times bounds
+the inner integral by $C_N(1+\log\lambda)^N\lambda^{-N+AU}$.
+Take $N>2+AU$. For $r\le|y|\le2$, monotonicity, \eqref{eq:HP}
+and expansion at $ir$ give
+\[
+ |F_h(x+iy)|\le e^{-\lambda\real C(x+ir)}
+                  =\lambda^{-A T(r)+o(1)}.
+\]
+This suffices even with the exterior $\lambda$ and the trivial
+bound $O(\lambda^{AU})$ on the inner integral. For $|y|>2$ use
+$|F_h(x+iy)|\le |y|^{-\lambda}$. The argument also applies after
+Fourier transformation.
+\end{proof}
+
+\begin{lemma}[Uniform leading term]\label{lem:station}
+For $B\in C_c^\infty((0,1))$,
+\begin{align}
+ \sqrt\lambda\int_0^1 B(v)e^{i\lambda(\varphi(v)-uv)}\,\dd v
+   =\sqrt{2\pi}\,\frac{B(v(u))}{\sqrt{\sigma(v(u))}}
+                e^{i\lambda S(u)+i\pi/4}+o(1),\label{eq:station}
+\end{align}
+uniformly in $u\in\R$, with zero leading term when the stationary
+point is absent from the support.
+\end{lemma}
+\begin{proof}
+Enlarge the support to a slightly larger compact interval in $(0,1)$.
+For $u$ outside its image under $T$, one integration by parts suffices.
+On the enlarged interval the divided difference
+$2(\varphi(v)-uv-S(u))/(v-v(u))^2$ extends smoothly across the
+diagonal and has a positive lower bound. Its square root times
+$v-v(u)$ is a smooth increasing coordinate $w$ with uniformly
+bounded inverse derivatives on the needed compact set. The phase
+becomes $S(u)+w^2/2$. The transformed amplitude at zero is
+$B(v(u))/\sqrt{\sigma(v(u))}$. Subtract this value times a fixed
+smooth cutoff equal to one near zero. The remainder is $w$ times
+a smooth compactly supported function with uniformly bounded first
+derivative, so contributes $O(\lambda^{-1})$ before scaling.
+The cutoff Fresnel integral is
+$e^{i\pi/4}\sqrt{2\pi/\lambda}+O(\lambda^{-1})$, by a Gaussian
+regularization and integration by parts away from zero.
+\end{proof}
+
+We will also use \eqref{eq:station} with amplitudes smooth up to
+the endpoints and vanishing to order at least two at both.
+One can first impose a fixed smooth cutoff with monotone transitions
+and then remove it. Near zero on a dyadic interval of scale $r$ the
+scaled error is $O(r^{3/2})$ by the second derivative argument in
+Lemma~\ref{lem:interior}. Near one the curvature is bounded below
+and the supremum plus variation within distance $r$ of the endpoint
+is $O(r^2)$. The limiting amplitudes also tend to zero at both ends.
+This proves uniform control independently of $u$.
+
+\section{The sharp upper bound and its stability}\label{sec:upper}
+Fix $a>0$, the two flags, and any sequence of functions satisfying
+the two norm bounds. Map $x$ to $u=\pi|x|^2/\lambda$, and then
+to $v(u)\in[0,1]$. Denote the resulting pushforwards of
+$|h_i(x)|\,\dd x$ by $\mu_{n,i}$. On $X=\{0,1\}\times[0,1]$ put
+\[
+ \Omega(i,\dd v)=j_i(v)\,\dd v,\qquad
+ \mu_n(i,\dd v)=m_i\mu_{n,i}(\dd v).
+\]
+Here $\Omega$ is a probability and $\mu_n$ has mass at most one.
+
+\begin{theorem}[Distribution of the two radial masses]\label{th:KL}
+The upper bound in Theorem~\ref{th:Gauss} holds. If both norms
+are one, on every subsequence on which $\mu_n\Rightarrow\mu$
+and $\sqrt\lambda\,|P_h(a)|/\K_a^\ee\to r$, we have
+\begin{equation}\label{eq:KL}
+ r\le \exp(-\KL(\Omega\Vert\mu)).
+\end{equation}
+Here $\KL(\Omega\Vert\mu)=\int\log(\dd\Omega/\dd\mu)\,\dd\Omega$
+when $\Omega\ll\mu$, and is infinite otherwise.
+If the normalized values tend to one, the distributions of $u$ on
+the respective sides converge weakly to the laws of $T(V_i)$,
+where $V_i$ has probability density $j_i/m_i$ on $(0,1)$.
+\end{theorem}
+
+\subsection{Boundary weights}
+Use the disk coordinate $\zeta=(z-1)/(z+1)$ and set
+$D_m(z)=(1-\zeta^4)^m$ for positive integers $m$. The zeros on the
+boundary correspond to $0,\infty,i,-i$. For fixed continuous
+$\psi=(\psi_0,\psi_1)$ on $X$, choose a real-symmetric function
+$W(z)=D_2(z)\exp P(\zeta)$, with $P$ a real-coefficient polynomial,
+such that
+\begin{equation}\label{eq:weight}
+ |W(iv)|\le w_0(v)e^{\psi_0(v)}/c_0,\qquad
+ |W(-i/v)|\le w_1(v)e^{\psi_1(v)}/c_1
+      \quad(0<v<1).
+\end{equation}
+We can approach from below the value
+\begin{equation}\label{eq:Wvalue}
+ W(a)\ \longrightarrow\
+ e^{L_a}c_0^{-m_0}c_1^{-m_1}\exp\left(\int_X\psi\,\dd\Omega\right).
+\end{equation}
+Indeed prescribe the target modulus on the rest of the boundary
+by complex conjugation. Subtract $\log|D_2|$ from its logarithm.
+The result tends to positive infinity at each of the four endpoints
+and is integrable against harmonic measure. Truncate from above and
+approximate the resulting continuous even function on the circle
+uniformly from below by a cosine polynomial. This is the real part
+of a polynomial $P$. The interior value of $\log|D_2|$ is recovered
+by harmonic averaging, for example by first using $1-r\zeta^4$
+with $r\uparrow1$. The logarithms converge in boundary $L^1$ since
+the singularities are logarithmic. The Poisson density at $a$,
+folded over conjugate boundary points and inverted on the outer part,
+is exactly $j_i(v)\,\dd v$ on the two intervals. This proves
+\eqref{eq:Wvalue}.
+
+\subsection{Retaining the first harmonic}
+If neither sign is imposed, multiply $h$ by a phase making $F_h(a)$
+real nonnegative. If a sign is imposed this already holds by the
+Gaussian Fourier identity. Take the real part and rotational average,
+calling the new function $g$. This preserves the real test value and
+the imposed signs. The total variations of the pushforwards of
+$g_i$ are dominated on each radial set by the corresponding original
+absolute masses. On the Fourier side use
+$\widehat{\real f}(\xi)=(\widehat f(\xi)+\ol{\widehat f(-\xi)})/2$.
+In particular $g$ is real radial and its Fourier transform is real.
+
+Poisson integration of $WP_g$ at $a$ gives
+\begin{align}
+ \sqrt\lambda W(a)|P_h(a)|
+ &=\sum_{i=0}^1\int J_{\lambda,i}(t)\nu_{g_i}(t)\,\dd t,\label{eq:fold}\\
+ J_{\lambda,i}(t)
+ &=\sqrt\lambda\,\real\int_0^1 B_i(v)
+                     e^{i\lambda\varphi(v)-ivt}\,\dd v,\notag\\
+ B_0(v)&=j_0(v)W(iv),\qquad B_1(v)=j_1(v)W(-i/v).\notag
+\end{align}
+The argument $-i/v$ in the second weight comes from $y=-1/v$
+before the conjugate halves are combined. Set
+$D_i^*(v)=|B_i(v)|/\sqrt{\sigma(v)}$, extended by zero at the endpoints.
+With a fixed smooth cutoff $\chi$ inside $(0,1)$ the corresponding
+stationary term at $t=\lambda u$ is
+\[
+ \sqrt{2\pi}\,\chi(v(u))D_i^*(v(u))
+       \cos(\lambda S(u)+\theta_i(u)),\qquad
+ \theta_i(u)=\arg B_i(v(u))+\pi/4.
+\]
+The uncut $B_i$ has no interior zero. The error for fixed cutoff is
+$o(1)$ uniformly by Lemma~\ref{lem:station}, and the discarded
+ends have uniformly small effect as shown after that lemma.
+
+For a side of unrestricted sign, take the Fej\'er means of
+$\operatorname{sgn}(\cos s)$ and divide by their first cosine
+coefficient. These are even trigonometric polynomials of zero mean,
+with first term $\cos s$ and supremum norm at most $\pi/4+o(1)$
+as the degree increases. Indeed the unnormalized first coefficient
+tends to $4/\pi$ and the Fej\'er means have modulus at most one.
+Replace the cosine by one fixed such polynomial. The change after
+integration is $o(1)$ by Lemma~\ref{lem:harm} applied with the
+smooth compactly supported factors $\chi D_i^* e^{ik\theta_i}$ in
+the $u$ variable.
+
+For a nonnegative side use instead
+\[
+ 1-2(1-1/N)\cos s+
+        2\sum_{k=2}^{N-1}(1-k/N)(-1)^k\cos(ks)\ge0,
+\]
+the Fej\'er kernel at $s+\pi$. Multiply by $\chi D_i^*\ge0$ and
+integrate against the positive pushforward. After the higher harmonics
+vanish, the first cosine integral is at most $1/(2(1-1/N))$
+times the integral of the amplitude, up to $o(1)$ at fixed $N$.
+Thus the respective factors are exactly $c_i$ in the upper estimate.
+
+\begin{proof}[Proof of Theorem~\ref{th:KL}]
+Along the subsequence of the theorem, write
+$\mu(i,\dd v)=m_i\mu_i(\dd v)$. The same calculation applies to
+subprobabilities for the upper bound. The normalized scalar values
+are bounded by Lemma~\ref{lem:interior}. In \eqref{eq:fold}
+first let $n$ tend to infinity, then increase the polynomial degrees
+and remove the cutoffs. The continuous amplitudes and the original
+absolute mass bounds give
+\[
+ r\K_a^\ee W(a)
+ \le\sqrt{2\pi}\sum_{i=0}^1 c_i\int D_i^*\,\dd\mu_i
+ \le\sqrt{2\pi}\int_X e^\psi\,\dd\mu .
+\]
+Use \eqref{eq:weight} for the second inequality and then take
+\eqref{eq:Wvalue}. It follows that
+\begin{equation}\label{eq:var}
+ r\exp\left(\int_X\psi\,\dd\Omega\right)\le\int_X e^\psi\,\dd\mu .
+\end{equation}
+At $\psi=0$ this proves the upper bound, by compactness.
+
+For probabilities, the supremum over continuous $\psi$ of
+$\int\psi\,\dd\Omega-\log\int e^\psi\,\dd\mu$ is
+$\KL(\Omega\Vert\mu)$. Indeed Jensen gives the upper bound.
+Truncating the log likelihood ratio from both sides gives the
+reverse inequality by taking limits. Its negative part is integrable
+against $\Omega$, and the exponentials are dominated by
+$1+\dd\Omega/\dd\mu$. In the singular case take an arbitrarily large
+value on a $\mu$-null set of positive $\Omega$-mass. Bounded measurable
+tests here can be approximated in $L^1(\mu+\Omega)$ by continuous
+functions with the same bounds, which also approximates their
+exponentials. This proves \eqref{eq:KL}.
+
+If $r=1$ then $\mu=\Omega$. There are no atoms at the endpoints
+of either interval. For any bounded continuous test in $u$, cut
+off near $v=0,1$ and use $u=T(v)$ in the interior. Both cutoff
+errors vanish in the limit. The subsequence criterion proves the
+claimed weak convergence, including tightness at infinity.
+\end{proof}
+
+\section{Constructing radial functions}\label{sec:lower}
+We first record how to recover the functions from half-plane data.
+Put $F_*(z)=e^{-\lambda C(z)}$ and, for an amplitude $A$,
+write $\nu[A]$ for the inverse Fourier transform of
+$A(iy)F_*(iy)$ in our angular-frequency convention. We write
+$A^\#(z)=A(1/z)$. All amplitudes below are bounded and holomorphic
+on $\cH$, continuous on the closed half-plane including infinity,
+and real on the positive axis. The bounds may depend on $\lambda$.
+
+\begin{lemma}\label{lem:realize}
+For $\lambda>1$, $\nu[A]$ is continuous, real and supported on
+$[0,\infty)$. If both $\nu[A]$ and $\nu[A^\#]$ are integrable,
+then there is an integrable real radial $h$ with integrable $\wh$,
+$P_h=A$, $\nu_h=\nu[A]$ and $\nu_{\wh}=\nu[A^\#]$.
+\end{lemma}
+\begin{proof}
+The boundary functions are integrable since
+$|F_*(z)|\le\min(1,|z|^{-\lambda})$. Conjugate symmetry gives
+reality. The inverse integral can be moved to every vertical line
+$x>0$ by a rectangle, using the same bound on the horizontal edges
+and inserting $e^{zt}$. For $t<0$, letting $x\to\infty$ gives
+zero since the integral is $O_{\lambda,A}(e^{xt}x^{1-\lambda})$.
+Fourier inversion now gives $A(z)F_*(z)$ as the Laplace transform.
+For $t=\pi|x|^2>0$ set $h(x)=\nu[A](t)/H_\lambda(t)$ and similarly
+define $g$ from $A^\#$. The assumed integrability gives $h,g\in L^1$.
+Reciprocity and the Gaussian Fourier formula give $F_{\wh}=F_g$,
+even though at first $\wh$ is only known to be bounded. Multiplying
+their difference by a fixed Gaussian makes its radial pushforward
+finite with zero Laplace transform. Uniqueness and radiality give
+$\wh=g$ almost everywhere. Fourier inversion provides the desired
+continuous representatives.
+\end{proof}
+
+Fix an integer $m\ge6$, a real polynomial $P$ and
+\[
+ Q(z)=D_m(z)e^{P(\zeta)},\qquad
+ J(Q)=\int_0^1\sqrt{\sigma(v)}\,|Q(iv)|\,\dd v,
+\]\[
+ A_Q(u)=
+ \begin{cases}
+ \sqrt{2/\pi}\,|Q(iv(u))|/\sqrt{\sigma(v(u))}&u>\tau,\\
+ 0&u\le\tau .
+ \end{cases}
+\]
+The envelope $A_Q$ is continuous, vanishes at $\tau$ and decays
+exponentially at infinity. This follows from the order of the zeros
+and $T(v)=\pi^{-1}\log(1/(1-v))+O(1)$ near one. In particular
+$\int A_Q=\sqrt{2/\pi}\,J(Q)$.
+
+\begin{lemma}\label{lem:mass}
+For each fixed $Q$,
+\begin{align}
+ |\sqrt\lambda\,\nu[Q](\lambda u)|&\le A_Q(u)+o(1)
+                      \quad\text{uniformly for }u\in\R,\label{eq:envel}\\
+ \frac{\norm{\nu[Q]}_1}{\sqrt\lambda}
+    &\longrightarrow\frac{2}{\pi}\int A_Q
+      =\frac{2\sqrt2}{\pi^{3/2}}J(Q).\label{eq:mass}
+\end{align}
+\end{lemma}
+\begin{proof}
+The boundary part $|y|\ge1$ contributes $O_Q(\lambda^{-1/2})$
+to the scaled inverse integral. Combine the conjugate halves in
+$|y|<1$ and apply the conjugate form of Lemma~\ref{lem:station},
+including the endpoint estimate following its proof. The stationary
+term is $A_Q(u)$ times a cosine with phase $\lambda S(u)$ plus a
+fixed smooth phase on each compact subinterval of $(\tau,\infty)$.
+This proves \eqref{eq:envel}. On such intervals the absolute cosine
+has limiting average $2/\pi$ by the change of variable $S(u)$,
+since $S'(u)=-v(u)\ne0$. This proves the asserted limit on bounded
+$u$ intervals, after removing small neighborhoods of $\tau$.
+
+For the tail, the boundary transform has $L^2$ norm $O_Q(1)$ and
+its derivative has $L^2$ norm $O_Q(\lambda)$, using the logarithmic
+singularities of $C'$ and the decay at infinity. It is locally
+absolutely continuous. Plancherel therefore gives
+$\norm{t\nu[Q]}_2=O_Q(\lambda)$, which proves integrability and
+\[
+ \lambda^{-1/2}\int_{\lambda U}^\infty|\nu[Q](t)|\,\dd t
+ \le \lambda^{-1/2}\norm{t\nu[Q]}_2(\lambda U)^{-1/2}=O_Q(U^{-1/2}).
+\]
+Let $U\to\infty$ to conclude.
+\end{proof}
+
+\subsection{Background terms for the sign constraints}
+When $\epsilon_0=1$ choose a smooth function $b$ on $[0,\infty)$,
+the sum of a smooth compactly supported nonnegative function and a
+positive multiple of $(1+s)^{-5/2}$, so that for some $\eta>0$
+\begin{equation}\label{eq:bg}
+ b(s)\ge A_Q(\tau+s)+\eta(1+s)^{-5/2}\qquad(s\ge0).
+\end{equation}
+The integral of $(1+s)(b(s)-A_Q(\tau+s))$ can be made arbitrarily
+small. Indeed use a small positive multiple of the stated tail,
+which dominates the exponential envelope sufficiently far out.
+On the remaining compact interval approximate the continuous envelope
+uniformly from above by smoothing and adding a small cutoff, with
+the cutoff equal to one on that interval. The tail can be chosen
+to cover the region where the cutoff decreases, with a positive
+margin. When $\epsilon_0=0$ take $b=0$. Define $\tilde b$ similarly
+for $\epsilon_1$ and $Q^\#$. Write $B,\widetilde B$ for the Laplace
+transforms of these two functions, and set
+\begin{equation}\label{eq:amp}
+ \begin{aligned}
+ Y(z)&=\left(\frac{1+z^2}{(1+z)^2}\right)^6,\\
+ W_\lambda(z)&=Q(z)+\sqrt\lambda\,Y(z)
+        \big[B(\lambda z)+\widetilde B(\lambda/z)\big].
+ \end{aligned}
+\end{equation}
+All background choices are fixed before taking $n\to\infty$.
+We have $Y^\#=Y$, $Y(0)=Y(\infty)=1$, and $Y(x)\ge2^{-6}$ on
+$x>0$. Its zeros at $\pm i$ allow integrable first moments in the
+radial variable. We prove the required signs in two steps.
+
+\section{The transition and the outer tail}\label{sec:transition}
+\subsection{A positive limiting primitive}
+Let
+\[
+ N_\lambda(U)=\int_{-\infty}^{\lambda U}\nu[Y](t)\,\dd t,\qquad
+ d_*=(\tau/3)^{1/3},\qquad
+ \mathcal A(X)=\tfrac12+\frac1\pi
+          \int_0^\infty\frac{\sin(Xs-s^3/3)}s\,\dd s .
+\]
+The integral defining $\mathcal A$ is oscillatory at infinity.
+The derivative and Plancherel argument of Lemma~\ref{lem:mass}
+also applies to $Y$, so that $\nu[Y]\in L^1$ with signed integral one.
+
+\begin{lemma}\label{lem:primitive}
+For all real $U$ uniformly,
+\begin{equation}\label{eq:N}
+ N_\lambda(U)=\mathcal A((U-\tau)\lambda^{2/3}/d_*)+o(1).
+\end{equation}
+The limits of $\mathcal A$ at $-\infty$ and $+\infty$ are zero
+and one respectively, and $\mathcal A(X)>0$ at every finite $X$.
+For all sufficiently large $\lambda$,
+\begin{equation}\label{eq:Ntail}
+ |N_\lambda(U)-1|\le C U^{-3}\quad(U\ge4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fourier inversion of the primitive gives
+\[
+ N_\lambda(U)=\tfrac12+
+   \frac1\pi\imag\int_0^1 Y(iy)
+        e^{i\lambda(Uy-\varphi(y))}\frac{\dd y}{y}
+              +O(\lambda^{-1}).
+\]
+Only the imaginary part of the indicated truncated integral is
+taken as the lower endpoint tends to zero. This formula follows from
+the bounded truncated Dirichlet integral applied to $\nu[Y]$.
+The tail uses $|F_*(iy)|=|y|^{-\lambda}$ on $|y|\ge1$.
+We have $\varphi(y)=\tau y+\tau y^3/9+O(y^5)$. Put
+$s=d_*\lambda^{1/3}y$ and $X=(U-\tau)\lambda^{2/3}/d_*$.
+For $s\le M$ fixed the integrated phase error is
+$O_M(\lambda^{-2/3})$, and replacing $Y$ by one costs
+$O_M(\lambda^{-1/3})$. On each dyadic interval $[r,2r]$ above
+the cutoff the second derivative bound and the amplitude variation
+give $O(\lambda^{-1/2}r^{-3/2})$. The sum is $O(M^{-3/2})$
+uniformly in $U$. The limiting integral has the same tail estimate,
+proving \eqref{eq:N}.
+
+On compact $X$ intervals one can differentiate the limiting integral
+by truncation and integration by parts in the tail. The Airy integral
+\cite[9.5.1]{DLMF} gives $\mathcal A'(X)=\Ai(-X)$.
+The limits follow by first using the uniform tail bound and then
+the Dirichlet integral on $[0,M]$ with the smooth phase correction.
+For positivity, $f(X)=\Ai(-X)$ solves $f''+Xf=0$, decays
+exponentially to the left and is positive up to its first zero.
+Its zeros are simple and positive, increasing to infinity
+\cite[Sections 9.7 and 9.9]{DLMF}. At a zero $r$ compare
+$L(y)=|f(r-y)|$ and $R(y)=|f(r+y)|$ up to the adjacent zeros.
+They start at zero with equal positive derivatives. While both
+are positive,
+\[
+ (L'R-LR')'=2yLR>0 .
+\]
+Hence $L/R$ increases from one and the left lobe cannot end first.
+Each right lobe has strictly smaller area than the previous left
+lobe, including the first comparison with the infinite left interval.
+Pairing the alternating lobes proves strict positivity of the primitive
+at all finite points.
+
+We give details of the uniform bound at infinity, since it enables
+finite moment constraints. Write
+\[
+ D(y)=C(iy)-i\tau y,\qquad
+ G_\lambda(y)=\frac{Y(iy)e^{-\lambda D(y)}-1}{iy}.
+\]
+Subtract the step at $\tau$ from the primitive. For $U>\tau$ the
+result equals the oscillatory inverse integral of $G_\lambda$ at
+frequency $\lambda(U-\tau)$, with factor $1/(2\pi)$.
+We show $\norm{G_\lambda'''}_1=O(\lambda^3)$.
+Near zero, separate $(Y(iy)-1)/(iy)$ and put
+$g=e^{-\lambda D}$. For $|y|\le\lambda^{-1/3}$ use
+\[
+  (g(y)-1)/y=\int_0^1 g'(sy)\,\dd s .
+\]
+Since $D^{(j)}(y)=O(|y|^{3-j})$ for $j\le3$ and $D^{(4)}$
+is bounded, $g^{(4)}=O(\lambda^{4/3}+\lambda)$ there. In particular
+the term with four first derivatives is $O(\lambda^4|y|^8)$.
+The lower derivatives have the same sufficient bound. For
+$\lambda^{-1/3}\le |y|\le1/2$ the ordinary quotient rule gives
+\[
+ |G_\lambda'''(y)|\le C\big(\lambda^3 |y|^5+
+     \lambda^2 |y|^2+\lambda/|y|+|y|^{-4}\big).
+\]
+Its integral is $O(\lambda^3)$. At distance $\delta$ from either
+$1$ or $-1$, $C'(iy)=O(1+|\log\delta|)$ and the next two
+derivatives are $O(\delta^{-1})$ and $O(\delta^{-2})$.
+The sixfold zeros of $Y(iy)$ absorb these singularities.
+The first two derivatives agree across each singularity. Away from
+these regions the bound follows by differentiation, using the
+$|y|^{-\lambda}$ decay of $e^{-\lambda D}$ for $|y|>1$.
+The function and its first two derivatives vanish at infinity.
+Three integrations by parts now give \eqref{eq:Ntail}.
+\end{proof}
+
+\subsection{The background on its own side and on the other side}
+Decompose the scaled inverse of \eqref{eq:amp} as
+\[
+ \sqrt\lambda\,\nu[W_\lambda](\lambda u)
+   =\sqrt\lambda\,\nu[Q](\lambda u)+T_b(u)+\widetilde T(u),
+\]
+where $T_b$ comes from $B(\lambda z)$ and $\widetilde T$ from
+$\widetilde B(\lambda/z)$, both including the multiplier $Y$.
+
+\begin{lemma}\label{lem:back}
+Uniformly in $u$,
+\[
+ \begin{aligned}
+ T_b(u)&=b(0)\mathcal A((u-\tau)\lambda^{2/3}/d_*)
+       +\ind_{\{u\ge\tau\}}\big(b(u-\tau)-b(0)\big)+o(1),\\
+ \widetilde T(u)&=o(1).
+ \end{aligned}
+\]
+The second term in the first line is defined to be zero for $u<\tau$.
+For $u\ge8$ uniformly in sufficiently large $\lambda$,
+\[
+  T_b(u)=b(u-\tau)+O_b(u^{-3}),\qquad
+  \widetilde T(u)=O_{\tilde b}(u^{-3}).
+\]
+\end{lemma}
+\begin{proof}
+Convolution followed by integration by parts gives the exact formula
+\[
+ T_b(u)=b(0)N_\lambda(u)+\int_0^\infty b'(s)N_\lambda(u-s)\,\dd s .
+\]
+In the integral replace $N_\lambda$ by the step at $\tau$. Outside
+an arbitrarily small fixed neighborhood of the step this has
+uniformly vanishing error by Lemma~\ref{lem:primitive}, since $b'$
+is integrable. Inside, use boundedness of $N_\lambda$ and $b'$.
+For the large-$u$ estimate the difference of $N_\lambda$ and the
+step has bounded $L^1$ norm uniformly, by the same lemma and
+vanishing on the negative half-line. Split the integral at $s=u/2$.
+The lower part uses \eqref{eq:Ntail}, the other part uses
+$b'(s)=O_b((1+s)^{-7/2})$.
+
+For the reciprocal contribution the inverse transform at $\lambda u$
+has boundary function
+\[
+  A_\lambda(y)Y(iy)F_*(iy),\qquad
+  A_\lambda(y)=\lambda\widetilde B(\lambda/(iy)).
+\]
+The functions $A_\lambda$ vanish at zero. They and their first three
+derivatives are bounded on each fixed compact interval and have at
+most fixed polynomial growth globally, uniformly for $\lambda\ge1$.
+To check this, use
+\[
+ \widetilde B(w)=\sum_{j=1}^8\tilde b^{(j-1)}(0)w^{-j}
+       +w^{-8}\int_0^\infty\tilde b^{(8)}(s)e^{-ws}\,\dd s .
+\]
+The integral has bounded derivatives through order three on the
+closed right half-plane by its absolute moments. After substitution,
+the remainder is $\lambda^{-7}(iy)^8$ times that integral, and even
+three derivatives of its argument leave at least two powers of $y$
+at zero. This proves the bounds. In $|y|<1$ the second derivative
+argument of Lemma~\ref{lem:interior} gives $O(\lambda^{-1/2})$
+for the inverse integral, since the amplitude vanishes at zero.
+The complement gives $O(\lambda^{-1})$ by absolute integration.
+Finally the third derivative of the boundary function has $L^1$ norm
+$O(\lambda^3)$, by the bounds just obtained, the zeros of $Y$
+and the decay at infinity. Integrating by parts three times proves
+the uniform $u^{-3}$ estimate.
+\end{proof}
+
+\section{Uniform signs for the constructed pair}\label{sec:sign}
+\begin{lemma}\label{lem:Qtail}
+For fixed $Q$ as above,
+\[
+ |\sqrt\lambda\,\nu[Q](\lambda u)|\le C_Q u^{-3}
+\]
+for sufficiently large $\lambda$ and $u\ge8$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:envel} it suffices to take $u$ large. Near each of
+$y=\pm1$ use a smooth cutoff equal to one within distance
+$\delta=e^{-cu}$ and zero outside $2\delta$, with $c>0$ small.
+The imaginary phase of $\exp(\lambda(iuy-C(iy)))$ divided by
+$\lambda$ has second derivative of constant sign and modulus
+at least one on each of the four one-sided intervals for large
+$u$. Indeed on the positive half-line the imaginary part of $C(iy)$
+is $\varphi(y)$ below one and $\pi/2-\varphi(1/y)$ above one.
+The cutoff times $Q(iy)$ has supremum and variation
+$O_Q(\delta^m)$, and the decreasing weight $y^{-\lambda}$ above
+one preserves this bound. The second derivative estimate thus gives
+$O_Q(\delta^m)$ after scaling by $\sqrt\lambda$.
+
+On the complement, including the transition intervals, we use the
+full complex phase $f(y)=iuy-C(iy)$. There $|f'|\ge u/2$ for small
+enough $c$, by the logarithmic bound on $C'$.
+Write $q(y)$ for the remaining cutoff times $Q(iy)$.
+At distance $d$ from a singularity, for $0\le j\le3$ we have
+$|q^{(j)}|=O_Q(d^{m-j})$, and $|f^{(j+1)}|=O(d^{-j})$ for
+$1\le j\le3$. Thus applying $q\mapsto(q/f')'$ three times gives
+an $L^1$ norm $O_Q(u^{-3})$. In detail, every term has at least
+three powers of $f'$ in the denominator and numerator bounded by
+$O_Q(d^{m-3})$ near the singularities. At infinity
+$q^{(j)}=O_Q(|y|^{-m-j})$ and the higher phase derivatives are
+bounded. The three integrations by parts therefore cost at most
+$O_Q(\lambda^{-5/2}u^{-3})$ after scaling, since $\real f\le0$.
+\end{proof}
+
+\begin{lemma}[Interior saddle]\label{lem:rel}
+For $0<u<\tau$ let $x>0$ be the unique solution of $C'(x)=u$,
+and put $d(x)=-C''(x)$ and $H=\lambda x^2d(x)$. Along every
+sequence with $\lambda,H\to\infty$,
+\begin{equation}\label{eq:rel}
+ \nu[W_\lambda](\lambda u)=
+ \frac{W_\lambda(x)e^{\lambda(xu-C(x))}}{\sqrt{2\pi\lambda d(x)}}
+ (1+o(1)).
+\end{equation}
+The leading term is strictly positive. This also holds for
+$W_\lambda^\#$.
+\end{lemma}
+\begin{proof}
+All nonzero summands of $W_\lambda$ are positive on the positive
+axis. In fact
+\[
+ 1-\zeta^4=\frac{8z(1+z^2)}{(1+z)^4},\qquad
+ x^2d(x)=\tau\left(\arctan x-\frac{x}{1+x^2}\right)
+              \asymp\min(x^3,1).
+\]
+For every nonzero $B$ used here we have
+$B(r)\asymp(1+r)^{-1}$ for $r>0$ and $|B(z)|\le C/(1+|z|)$
+in the right half-plane, by positivity near zero and integration
+by parts. The same holds for $\widetilde B$. These bounds and
+$2^{-6}\le Y(x)\le1$ give
+\[
+ |W_\lambda(x(1+iw))|\le C(1+|w|)^{3m}W_\lambda(x)
+                       \qquad(w\in\R).
+\]
+Indeed the numerator of $1-\zeta^4$ costs at most the third power
+of $1+|w|$ relative to its real-axis value, while its denominator
+can only increase. The reciprocal Laplace term costs at most a
+factor $C(1+|w|)$. The same estimates on $|z-x|\le x/2$ give
+$|W_\lambda(z)|\le C W_\lambda(x)$. Cauchy's estimate on this
+disk gives $W_\lambda(x(1+iw))/W_\lambda(x)=1+O(|w|)$ for
+$|w|\le1/4$.
+
+Uniformly for $x>0$ and $|w|\le c_0$ small,
+\[
+ C(x(1+iw))-C(x)-ixuw=x^2 d(x)\big(w^2/2+O(|w|^3)\big).
+\]
+For small $x$ this follows from
+$C(z)=\tau(z-z^3/9+O(z^5))$, for large $x$ from
+\eqref{eq:recip}, and on compact intervals by Taylor expansion.
+Choose $c_0$ so that the real part is at least $x^2d(x)w^2/4$.
+In the inverse integral on $\real z=x$, writing $y=xw$ and
+then $w=s/\sqrt H$, dominated convergence now gives \eqref{eq:rel}
+from this interval, including the factor $x/\sqrt H$.
+
+We verify that the remaining relative integral in $w$ is
+$o(H^{-1/2})$. When $x\ge x_0>0$, monotonicity in $|y|$ and
+the local estimate give a fixed positive gap for
+$c_0\le|w|\le L$. For $|w|\ge L$ use
+$\real C(x(1+iw))-C(x)\ge\log|w|-C(1/x)$ and take $L$ large.
+This absorbs the polynomial growth. When $0<x<x_0$ and $|y|\le y_0$,
+with both cutoffs sufficiently small,
+\[
+ \real C(x+iy)-C(x)\ge c x y^2 .
+\]
+Indeed the cubic gives $\tau x y^2/3$, and the remaining convergent
+odd powers give an error $O(xy^2(x^2+y^2))$. In this range
+we can bound the relative integrand by
+$C(1+|w|)^{3m}\exp(-c'Hw^2)$. For $y_0\le |y|\le L$ the gap
+is at least $c''x$ by monotonicity, at cost $O(x^{-3m-1})$
+for length and amplitude. Since $\lambda x^3\to\infty$ here,
+$\lambda x\gg\lambda^{2/3}$ absorbs this factor. For $|y|>L$
+use $\real C\ge\log|y|$ and bounded $C(x)$, increasing $L$ if
+necessary. This proves the relative estimate even as $x$ tends to
+zero or infinity. Replacing $\zeta$ by $-\zeta$ and exchanging
+the two backgrounds gives the reciprocal assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:sign}
+For all sufficiently large dimensions the amplitude $W_\lambda$
+is realized by an admissible real radial $h$ with the prescribed
+signs. Put $Q_0=Q$, $Q_1=Q^\#$, $b_0=b$, $b_1=\tilde b$.
+Then
+\begin{equation}\label{eq:norms}
+ \frac{\norm{h_i}_1}{\sqrt\lambda}\longrightarrow
+ M_i=\begin{cases}
+ J(Q_i)/(\sqrt{2\pi}\,c_i)&\epsilon_i=0,\\
+ \int_0^\infty b_i(s)\,\dd s &\epsilon_i=1.
+ \end{cases}
+\end{equation}
+For an imposed sign the norm equality with $M_i$ holds exactly,
+and $M_i$ can approach $J(Q_i)/(\sqrt{2\pi}\,c_i)$ from above.
+\end{proposition}
+\begin{proof}
+Lemmas~\ref{lem:back} and \ref{lem:Qtail} prove integrability
+on both sides, even with weight $1+t$, for each large $\lambda$.
+Apply Lemma~\ref{lem:realize}. Suppose $\epsilon_0=1$.
+For $u$ sufficiently large the positive term
+$b(u-\tau)\ge\eta(1+u-\tau)^{-5/2}$ dominates the combined
+$O(u^{-3})$ errors. On any compact subinterval of $(\tau,\infty)$
+use \eqref{eq:bg}, \eqref{eq:envel} and Lemma~\ref{lem:back}.
+On $\tau-K\lambda^{-2/3}\le u\le\tau+\delta_0$ for any fixed
+$K>0$, the term $b(0)\mathcal A$ is bounded below by a positive
+constant, by Lemma~\ref{lem:primitive}. Choose $\delta_0$ small
+depending on $K$ so that the envelope and the variation from $b(0)$
+together are smaller than half this constant. These arguments apply
+for all sufficiently large $\lambda$ at the fixed cutoffs.
+
+Consequently a sequence of negative values at $u>0$ would require
+$(\tau-u)\lambda^{2/3}\to+\infty$. Since
+$\tau-C'(x)\asymp\min(x^2,1)$, this implies $H\to\infty$,
+contradicting Lemma~\ref{lem:rel}. Continuity supplies the sign at
+the origin, and reciprocity proves the other sign when imposed.
+An imposed sign gives its norm by evaluating the transform at zero,
+using $Q_i(0)=0$. The assertion about approximation follows from
+\eqref{eq:bg} and $\int A_{Q_i}=\sqrt{2/\pi}J(Q_i)$. Without
+the sign, the reciprocal background contributes at most
+$\int_0^\infty|\widetilde T(u)|\,\dd u=o(1)$ to the scaled norm
+on side zero, by Lemma~\ref{lem:back}. Lemma~\ref{lem:mass}
+gives the desired limit. The other side is identical after exchange.
+\end{proof}
+
+\section{Attaining the Gaussian constant}\label{sec:achieve}
+Write $\omega_i(\dd v)=j_i(v)\,\dd v/m_i$.
+The following version of the boundary approximation will also
+be used for the moment problem. Let $r_i$ be bounded, strictly
+positive continuous functions on $(0,1)$ with integrable logarithms
+and $\int r_i\,\dd\omega_i=1$. We can choose a sequence of $Q$
+of the form used in Section~\ref{sec:lower} with the same $m\ge6$
+such that
+\begin{align}
+ Q(a)&\longrightarrow
+       \exp\left(-L_a+\sum_{i=0}^1 m_i\int\log r_i\,\dd\omega_i\right),
+                                                        \label{eq:Qa}\\
+ \sqrt{\sigma(v)}\,|Q_i(iv)|&\longrightarrow r_i(v)j_i(v)/m_i
+                \quad\text{in }L^1((1+T(v))\,\dd v). \label{eq:Qj}
+\end{align}
+Prescribe the target modulus $r_i/w_i$ on the two sides as in
+\eqref{eq:weight}, with conjugate symmetry. Subtract $\log|D_m|$
+from its logarithm, truncate above and below at $\pm l$, and
+approximate on the circle by real parts of real-coefficient
+polynomials in $\zeta$. More explicitly, on each open arc leave
+the truncated function unchanged except in arbitrarily small
+neighborhoods of the endpoints, tapering it continuously to zero
+there. Choose the neighborhoods to shrink to the endpoints as
+$l\to\infty$. Use uniform approximation error at most $1/l$.
+The tapered logarithms are dominated in modulus by the original
+absolute log difference, so harmonic averaging proves \eqref{eq:Qa}.
+The resulting boundary moduli are bounded by
+$e(|D_m|+r_i/w_i)$ in the respective coordinates. After multiplication
+by $(1+T)\sqrt\sigma$ these bounds are integrable, giving
+\eqref{eq:Qj}. In particular $J(Q_i)\to1$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:Gauss}]
+First fix $Q$ and both backgrounds. For $h$ in
+Proposition~\ref{prop:sign} set $A=\norm h_1$, $D=\norm{\wh}_1$,
+$\ell=(A/D)^{1/n}$ and $g(x)=h(\ell x)/D$. Then
+\begin{equation}\label{eq:scale}
+ \sqrt\lambda P_g(a)=
+   \frac{\sqrt\lambda}{A}
+   e^{\lambda(C(a)-C(a/\ell^2))}\,W_\lambda(a/\ell^2)
+       \longrightarrow Q(a) M_0^{-m_0}M_1^{-m_1}.
+\end{equation}
+Indeed $A/D\to M_0/M_1$, $a C'(a)=m_1$ and
+$W_\lambda=Q+O(\lambda^{-1/2})$ uniformly on compact positive
+intervals. The scaled $g$ satisfies both norm equalities.
+Let the backgrounds approach the envelopes, then use
+\eqref{eq:Qa}--\eqref{eq:Qj} with $r_i=1$. We obtain
+$\sqrt{2\pi}\, e^{-L_a}c_0^{m_0}c_1^{m_1}$, the upper bound
+already proved. All auxiliary functions can be fixed before each
+dimension limit. If $a=1$ and the flags agree, make the boundary
+approximation symmetric under $\zeta\mapsto-\zeta$ by averaging
+the approximating polynomials, using symmetric cutoffs. Then
+$Q=Q^\#$, the backgrounds can agree and the input is self-dual.
+
+Finally, at each fixed dimension convolve with a narrow Gaussian
+of integral one and multiply by a wide Gaussian of peak one.
+The results are real radial Schwartz functions. Both signs, when
+present, are preserved since on the Fourier side these operations
+multiply by a positive Gaussian and convolve with a positive Gaussian.
+Approximate identity convergence and dominated convergence on
+both sides give convergence in both $L^1$ norms and for the test.
+In the self-dual case average with the Fourier transform to restore
+self-duality. The final normalization \eqref{eq:scale} is continuous
+at a nonzero function and uses no dilation if the two norms agree.
+This proves the remaining assertions.
+\end{proof}
+
+\section{Weighted powers, inner balls and inverse powers}\label{sec:powers}
+For $0<u<\tau$ define
+\[
+ x=x(u)=(C')^{-1}(u),\qquad d_u=-C''(x(u)),\qquad
+ L(u)=x(u)u-C(x(u)).
+\]
+Thus $L'=x$, $L''=-1/d_u$ and $L(\tau-)=0$.
+For arbitrary inputs with both norms at most one, uniformly on
+compact subintervals of $(0,\tau)$ we have
+\begin{equation}\label{eq:point}
+ \lambda e^{-\lambda L(u)}\nu_h(\lambda u)
+       =\frac{\sqrt\lambda P_h(x(u))}{\sqrt{2\pi d_u}}+o(1).
+\end{equation}
+Unlike the relative estimate for the specific construction, this
+error is additive. To see this, use \eqref{eq:inv} on the vertical
+line through $x(u)$. The local exponent divided by $\lambda$ is
+$L(u)-d_u y^2/2+O(|y|^3)$ near zero. The amplitude
+$\sqrt\lambda P_h$ and its first derivative are uniformly bounded
+there by Lemma~\ref{lem:interior}. Rescale $y$ by $\lambda^{-1/2}$
+and use Gaussian domination. Off a small interval the strict
+monotonicity of $\real C$ gives a uniform gap on bounded sets, while
+the far tail is controlled by $|y|^{-\lambda}$.
+On a fixed line through $a=x(v)$ this argument also gives
+\begin{equation}\label{eq:vert}
+ \lambda e^{-\lambda L(v)}|\nu_h(\lambda v+r)|\le C_v e^{ar}
+                      \qquad (r\in\R).
+\end{equation}
+
+\begin{theorem}[Weighted integrals]\label{th:power}
+For fixed $p>0$ and $1-p<\alpha<1$ set
+\[
+ \theta=(p-1+\alpha)/p,\quad a=\tan(\pi\theta/2),\quad
+ v=C'(a)=\theta/a,\quad d=d_v,\quad j=v-ad=\tau/(1+a^2).
+\]
+Over nonzero radial inputs with the prescribed signs, writing
+$u=\pi|x|^2/\lambda$, $A=\norm h_1$ and $D=\norm{\wh}_1$, we have
+\begin{align}
+ \sup_h\frac{\int |h(x)|^p u^{-\lambda\alpha}\,\dd x}
+                  {A^{1-\alpha}D^{p-1+\alpha}}
+ &\sim
+ \lambda^{-p/2}
+ \frac{(\K_a^\ee)^p v^{p-1/2}d^{-(p-1)/2}}{\sqrt{p j}}
+ e^{\lambda E},\label{eq:weightpow}\\
+ E&=\alpha-p C(a)-(p-1+\alpha)\log v .\notag
+\end{align}
+The equivalent also holds in the real radial Schwartz class.
+\end{theorem}
+\begin{proof}
+Normalization to $A=D=1$ preserves the quotient by a change of
+variables. Stirling's formula gives, with error independent of $u$,
+\[
+ H_\lambda(\lambda u)=
+  \frac{e^{\lambda(1+\log u)}}{u\sqrt{2\pi\lambda}}
+       (1+O(\lambda^{-1})).
+\]
+Since $h=\nu_h/H_\lambda$ in the radial variable, \eqref{eq:point}
+on interior compact intervals gives
+\[
+ h(x_{\rm sp})=\lambda^{-1/2}\frac{u}{\sqrt{d_u}}
+      e^{\lambda[L(u)-1-\log u]}
+      \big(\sqrt\lambda P_h(x(u))+o(1)\big),
+       \qquad u=\pi|x_{\rm sp}|^2/\lambda .
+\]
+After taking absolute $p$th powers and multiplying by
+$\lambda H_\lambda(\lambda u)u^{-\lambda\alpha}$, the exponent
+divided by $\lambda$ is
+\[
+ D_p(u)=pL(u)-(p-1)-(p-1+\alpha)\log u,\quad
+ D_p'(u)=p(x(u)u-\theta)/u .
+\]
+Since $x C'(x)=\tau\arctan x$ increases, the unique maximum
+occurs at $v$, where $D_p(v)=E$ and $D_p''(v)=-pj/(vd)$.
+Outside any small interval around $v$ on a compact interior segment
+there is a fixed gap. Inside it put $u=v+s/\sqrt\lambda$.
+Uniform equicontinuity of $\sqrt\lambda P_h$ and Gaussian domination
+give
+\begin{equation}\label{eq:powadd}
+ \lambda^{p/2}e^{-\lambda E}\int |h|^p u^{-\lambda\alpha}\,\dd x
+ =\frac{v^{p-1/2}d^{-(p-1)/2}}{\sqrt{p j}}\,
+                     |\sqrt\lambda P_h(a)|^p+o(1)
+\end{equation}
+once the two ends are controlled. The coefficient comes from
+$v^{p-1}d^{-p/2}\sqrt{vd/(pj)}$. For $0<p<1$ the map
+$z\mapsto |z|^p$ is still uniformly continuous on bounded sets.
+
+When $u<\delta$, Fourier inversion gives $|h|\le1$ and the
+exponential rate is at most $1+(1-\alpha)\log\delta$. Take $\delta$
+small. For $u\ge b$ use $\norm{\nu_h}_\infty=O(1)$ from
+Section~\ref{sec:basic}. Up to polynomial factors the integral is
+bounded by
+\[
+ e^{-\lambda(p-1)}
+ \int_b^\infty u^{p-1-\lambda(p-1+\alpha)}\,\dd u .
+\]
+It is finite for sufficiently large $\lambda$. The rate bound
+$-(p-1)-(p-1+\alpha)\log b$ tends to $D_p(\tau-)<E$ as
+$b\uparrow\tau$. Fix such a $b>v$ close enough to $\tau$.
+This proves \eqref{eq:powadd} uniformly and Theorem~\ref{th:Gauss}
+completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:quot}]
+Take $p=2$, $\alpha=0$. Then $a=1$, $v=1/2$, $d=(1-\tau)/2$,
+$j=\tau/2$ and $\lambda E=-\kappa n$. The prefactor in
+\eqref{eq:powadd} is $1/(2\sqrt{\tau(1-\tau)})$. Apply
+Theorem~\ref{th:Gauss}, including its symmetric case.
+\end{proof}
+
+\begin{theorem}[Fixed inner radius, variable inverse power]\label{th:tail}
+Fix $0<v<\tau$, $a=x(v)$, $d=d_v$ and $\theta=av$.
+Put $B_n=\K_a^\ee e^{\lambda L(v)}/(\lambda\sqrt{2\pi d})$.
+Under the two norm bounds and the stated signs,
+\begin{align}
+ \sup_h\int_0^{\lambda v}|\nu_h(t)|\,\dd t
+      &\sim B_n/a ,\label{eq:inner}\\
+ \sup_h\int_{\lambda v}^\infty
+      (\lambda v/t)^{\lambda p}|\nu_h(t)|\,\dd t
+      &\sim B_n v/(p-\theta),\label{eq:outer}
+\end{align}
+uniformly for every $p\ge1$ in the second formula, with no upper
+bound on its growth. The same equivalents hold with the absolute
+value outside each integral or with inputs restricted to real radial
+Schwartz functions with both norms one. The supremum for the sum
+is asymptotic to the sum of the right sides.
+\end{theorem}
+\begin{proof}
+For \eqref{eq:inner} set $t=\lambda v-r$. The bound
+\eqref{eq:vert} gives exponential domination for $r\ge0$. On every
+bounded $r$ interval \eqref{eq:point} gives, after multiplication
+by $\lambda e^{-\lambda L(v)}$,
+$e^{-ar}(\sqrt\lambda P_h(a)/\sqrt{2\pi d}+o(1))$.
+
+In \eqref{eq:outer} put $t=\lambda v+r$ with
+$r=vw/(p-\theta)$. For $0\le r\le\lambda\eta$ choose $\eta>0$
+so small that $v+\eta<\tau$ and $1/(v+\eta)>a$.
+The exponential factor from \eqref{eq:vert} times the weight is
+bounded by $\exp(-(p/(v+\eta)-a)r)\le e^{-c_v w}$ with $c_v>0$.
+On bounded $w$ intervals, after the same scaling, the integrand
+before the Jacobian equals
+\[
+ e^{-w}\left(\frac{\sqrt\lambda P_h(a)}{\sqrt{2\pi d}}+o(1)\right).
+\]
+Indeed $p/(p-\theta)^2$ is bounded on $[1,\infty)$, so Taylor
+expansion of the logarithm has uniformly vanishing remainder.
+This accounts for the factor $v/(p-\theta)$.
+
+For $v+\eta\le u\le b<\tau$ use \eqref{eq:point} and strict
+decrease of $L(u)-\log(u/v)$, whose derivative is
+$(x(u)u-1)/u<0$. Besides a fixed exponent gap retain
+$-(p-1)\log((v+\eta)/v)$ in the rate. For $u\ge b$ use total
+variation at most one and the weight bound $(v/b)^{\lambda p}$.
+We can take $b$ near enough to $\tau$ that $\log(v/b)<L(v)$ by
+the same strict decrease. In both regions the extra exponential
+in $p-1$ absorbs the factor $\lambda(p-\theta)$ uniformly.
+The two leading integrals have the same complex factor $P_h(a)$.
+Taking absolute values inside or outside thus gives the same
+asymptotic supremum, attained to leading order by the same sequence
+from Theorem~\ref{th:Gauss}.
+\end{proof}
+
+For radial $h$, \eqref{eq:outer} uses the weight
+$(R/|x|)^{np}$ on $|x|\ge R$, where $R^2=\lambda v/\pi$.
+Their sum uses $\min(1,(R/|x|)^{np})$. For general $h$ the absolute
+values in the theorem concern the radial pushforward. None of
+these assertions is uniform as $v\uparrow\tau$. By the uniform
+additive estimates above, approaching any of the sharp equivalents
+with both norms one forces the Gaussian test to approach its own
+equivalent. The distribution conclusion of Theorem~\ref{th:KL}
+then applies at the corresponding $a$.
+
+\section{Sharp second-moment budgets}\label{sec:budgets}
+Impose $h_0,h_1\ge0$ and $\int h_i=1$. Recall that
+$u(x)=\pi|x|^2/\lambda$. Given fixed $\tau<U_i\le\infty$, impose
+\[
+ \int u(x)h_i(x)\,\dd x\le U_i
+\]
+with no constraint when $U_i=\infty$. Let $M_{n,U}(a)$ be the
+supremum of $\sqrt\lambda P_h(a)$ in this class. Define
+\[
+ J_i(U)=\sup_{0\le t<1/(U-\tau)}
+       \int\log(1+t(T-U))\,\dd\omega_i,\qquad J_i(\infty)=0,
+\]
+where the first formula is for finite $U$.
+
+\begin{theorem}\label{th:mom}
+For fixed $a>0$ and the above budgets, the class is nonempty in
+all sufficiently large dimensions and
+\begin{equation}\label{eq:budget}
+ \lim_{n\to\infty}M_{n,U}(a)=\tau K_a
+          \exp\left(-\sum_{i=0}^1m_i J_i(U_i)\right).
+\end{equation}
+The same holds in the radial class. Moreover,
+\begin{align}
+ J_i(U)=0\quad &\Longleftrightarrow\quad
+ U\ge\bar U_i:=\int T\,\dd\omega_i=\frac{1-m_i^2}{2a_i m_i},\label{eq:mean}\\
+ J_i(\tau+\delta)&=-\log\delta+
+         \int\log(T-\tau)\,\dd\omega_i+o(1)
+                             \qquad(\delta\downarrow0).\label{eq:small}
+\end{align}
+In particular, at $a=1$ the smallest fixed budgets giving no
+asymptotic loss are both $3/4$.
+\end{theorem}
+\begin{proof}
+First compute the mean. Temporarily abbreviate $a_i$ to $a$,
+$m_i$ to $m$ and set $\theta=\pi m$. Partial fractions give
+\[
+ \int T\,\dd\omega_i
+ =\frac4{\pi^2 a m}
+ \left(\frac{\pi^2}8-\int_0^1
+          \frac{v\operatorname{arctanh}v}{a^2+v^2}\,\dd v\right),
+\]
+where $\pi^2/8$ is the sum of the reciprocal odd squares.
+Integrate the last integral by parts using
+$\frac12\log((a^2+v^2)/(1+a^2))$, then put $v=\tanh s$.
+The result is
+\[
+ \frac12\int_0^\infty\log\frac{1+a^2}{a^2+\tanh^2s}\,\dd s
+  =\frac12\sum_{k\ge1}\frac{(-1)^{k+1}(1-\cos(k\theta))}{k^2}
+  =\frac{\theta^2}8 .
+\]
+Indeed $\cos\theta=(a^2-1)/(a^2+1)$, so
+$(a^2+\tanh^2s)/(1+a^2)=|1+e^{i\theta-2s}|^2/(1+e^{-2s})^2$.
+The logarithmic series is absolutely summable after integration,
+and the final identity follows from the Fourier series of $x^2$
+on $[-\pi,\pi]$. This proves the mean formula.
+
+For the upper bound, consider any subsequential limit as in
+Theorem~\ref{th:KL}. Under each $h_i(x)\,\dd x$,
+\[
+ \E e^{\lambda^{2/3}(\tau-u)}\le
+   e^{\lambda^{2/3}\tau-\lambda C(\lambda^{-1/3})}=O(1)
+\]
+by \eqref{eq:HP}. Hence $\E(\tau-u)_+=O(\lambda^{-2/3})$.
+The map $u\mapsto T(v(u))$ with $T(0)=\tau$ increases $u$ by
+precisely this positive part. Extending by $T(1)=\infty$ and using
+lower semicontinuity gives $\int T\,\dd\mu_i\le U_i$ for each
+finite budget. Test the entropy formula with
+$\log(1+t(T-U_i))$, first truncated above. Its exponential has
+$\mu_i$-integral at most one, so
+$\KL(\omega_i\Vert\mu_i)\ge J_i(U_i)$. The two measures on the
+disjoint union have the same side masses $m_i$. Thus their divergence
+is the $m_i$-weighted sum of the two divergences. This proves the
+upper bound in \eqref{eq:budget}.
+
+By Jensen and the derivative at zero, $J_i(U)=0$ exactly in
+\eqref{eq:mean}. For $\tau<U<\bar U_i$ the objective is strictly
+concave and its derivative tends to $-\infty$ at the right endpoint,
+since $T(v)-\tau\asymp v^2$ near zero and the density there is
+positive. The unique maximizing $t_i$ satisfies
+\[
+ \int(T-U)r_i\,\dd\omega_i=0,\qquad
+ r_i=(1+t_i(T-U))^{-1}.
+\]
+Using $1-r_i=t_i(T-U)r_i$ gives $\int r_i\,\dd\omega_i=1$.
+For inactive budgets choose $r_i=1$. These bounded positive weights
+have integrable logarithms, mean $\min(U_i,\bar U_i)$ with respect
+to $T$ under $r_i\omega_i$, and
+$\int\log r_i\,\dd\omega_i=-J_i(U_i)$, taking $U=U_i$.
+The optimizer depends continuously on a finite active budget, by
+strict decrease and continuity of the derivative at each interior
+$t$. As $U\uparrow\bar U_i$ the optimizer tends to zero by the same
+argument. Consequently $J_i$ is continuous for finite $U>\tau$.
+For \eqref{eq:small} let $t$ approach $1/\delta$ from below for
+the lower bound, and use $1+t(T-U)\le1+(T-\tau)/\delta$ for
+the upper bound. The logarithmic singularities of $\log(T-\tau)$
+are integrable, which justifies both limits.
+
+It remains to realize the weights. Use \eqref{eq:Qa}--\eqref{eq:Qj}
+and the two positive backgrounds in \eqref{eq:amp}. For each fixed
+choice, the mean of $u$ before the dilation on side zero, after
+dividing the measure by its mass, equals
+\begin{equation}\label{eq:meanconstruct}
+ \tau+\frac{\int s b(s)\,\dd s}{\int b(s)\,\dd s}
+      -\frac{Y'(0)}{\lambda}
+      -\frac{\tilde b(0)}{\lambda^2\int b(s)\,\dd s}.
+\end{equation}
+Indeed it is $-F_h'(0+)/(\lambda F_h(0))$. The first moments are
+finite by Proposition~\ref{prop:sign} and its proof, $Q'(0)=0$,
+and $\widetilde B(\lambda/z)=\tilde b(0)z/\lambda+O_\lambda(z^2)$
+on the positive real axis. Exchange backgrounds for side one.
+Normalization \eqref{eq:scale} multiplies the means by
+$(A/D)^{\mp 1/\lambda}\to1$. The weighted approximation in
+\eqref{eq:bg} and the substitution $u=T(v)$ in $A_{Q_i}(u)\,\dd u$
+now give the required limiting means by \eqref{eq:Qj}. The scalar
+value from \eqref{eq:scale} tends in these successive approximations
+to the right side of \eqref{eq:budget}. To ensure every finite
+constraint at finite dimension, first reduce each finite budget
+slightly within $(\tau,\infty)$, choose approximations with strict
+slack, and only then take $n$ large. Continuity allows the reductions
+to tend to zero. This proves the lower bound and nonemptiness.
+\end{proof}
+
+The small-budget asymptotic takes $n\to\infty$ first. In particular
+it gives no uniform equivalent when $U_i-\tau$ varies on the scale
+$n^{-2/3}$.
+
+\section{The total volume of the negative set}\label{sec:negative}
+We turn to a different consequence of the half-plane bound.
+Write $V_n$ for unit ball volume, $\xi_1>\xi_2>\cdots$ for the
+zeros of $\Ai$, and
+\[
+ \beta=(8/(3\pi))^{1/3}.
+\]
+All $\xi_j$ are negative. The scale $\beta$ makes the cubic
+coefficient $1/12$ for the quadrature below.
+
+\begin{theorem}[Negative volume]\label{th:negative}
+For any sequence of nonzero real radial functions with
+$A=\norm h_1$, $D=\norm{\wh}_1$ both finite and
+$\limsup \int h/A\le0$, put
+\[
+ E=\{x:h(x)<0\},\qquad R=\left(\frac{D|E|}{A V_n}\right)^{1/n}.
+\]
+Then
+\begin{equation}\label{eq:airyb}
+ \liminf_{n\to\infty}
+ \frac{\pi R^2-\lambda\tau}{\beta\lambda^{1/3}}\ge|\xi_1|.
+\end{equation}
+The negative set may be disconnected or unbounded.
+\end{theorem}
+
+Last-sign radii and mass concentration have been studied in
+\cite{CG,GOR,OAI}. The Airy limit, its sampling weights and the
+first-zero obstruction for last signs are due to Lewis
+\cite[Lemmas 2.2 and 3.1, Theorems A.11 and A.21]{Lewis}.
+His compactness theorem also applies to the two eigenprojections
+$(h\pm\wh)/2$ after normalization. The step below that replaces
+an exterior sign assumption by small total volume is
+\eqref{eq:escape}. We include a proof of the lower bound using only
+the elementary half-plane estimates above and standard Airy facts.
+A one-sided smoothing lets us prove the required quadrature directly
+on the functions we encounter.
+
+\subsection{Compactness and the negative mass}
+Use the normalization of Section~\ref{sec:basic} so that $A=D=1$,
+$\int h$ becomes the original $\int h/A$ and the new negative set
+has volume $V_n R^n$. Then $\int(\nu_h)_-\ge1/2-o(1)$, where
+$f_-=\max(-f,0)$. Reverse the radial coordinate by setting
+\[
+ X=\frac{\lambda\tau-t}{\beta\lambda^{1/3}},\qquad
+ G_\lambda^*(X)=\beta\lambda^{1/3}
+            \nu_h(\lambda\tau-\beta\lambda^{1/3}X).
+\]
+For every fixed $\sigma>0$ and sufficiently large $\lambda$ we have
+\begin{equation}\label{eq:airybnd}
+ |G_\lambda^*(X)|\le C_\sigma e^{-\sigma X}\qquad(X\in\R).
+\end{equation}
+Indeed put $z=w/(\beta\lambda^{1/3})$, $\real w=\sigma$, in
+\eqref{eq:inv}. The resulting exponent satisfies
+\[
+ \lambda(\tau z-C(z))-Xw\longrightarrow w^3/12-Xw .
+\]
+For $|\imag z|\le y_0$ the small-$x$ estimate in the proof of
+Lemma~\ref{lem:rel} bounds the absolute exponential by
+$C_\sigma e^{-\sigma X-c_\sigma(\imag w)^2}$.
+On $y_0\le|\imag z|\le2$ the same estimate at $y_0$ and
+monotonicity give an exponentially small integral after removing
+$e^{-\sigma X}$. Farther out we use $|\imag z|^{-\lambda}$
+against the factor $e^{O_\sigma(\lambda^{2/3})}$. Together with
+\eqref{eq:HP} these prove \eqref{eq:airybnd}.
+
+By normal families, pass to a subsequence with
+$P_h(w/(\beta\lambda^{1/3}))\to P(w)$ locally uniformly on $\cH$,
+where $|P|\le1$. The bounds just given imply locally uniform
+convergence for real $X$ to
+\begin{equation}\label{eq:airyrepr}
+ H(X)=\frac1{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}
+                P(w)e^{w^3/12-Xw}\,\dd w .
+\end{equation}
+This is entire in $X$ by Gaussian decay on the line and independent
+of $\sigma>0$ by contour shift. It is real on the real axis with
+$\int_\R|H|\le1$ by Fatou's lemma.
+
+Suppose on the chosen sequence that
+$\pi R^2\le t_0=\lambda\tau+\beta b_0\lambda^{1/3}$ with
+$b_0<b<|\xi_1|$, passing to the convergent subsequence after this
+choice. Put $t_1=\lambda\tau+\beta b\lambda^{1/3}$.
+For $t\ge t_1$ radiality and $\norm{\nu_h}_\infty=O(1)$ give
+$|h|\le C\Gamma(\lambda)t_1^{1-\lambda}$. The entire negative set
+has volume at most $t_0^\lambda/\Gamma(1+\lambda)$. Hence
+\begin{equation}\label{eq:escape}
+ \int_{X<-b}(G_\lambda^*)_-(X)\,\dd X
+ \le C\frac{t_1}{\lambda}(t_0/t_1)^\lambda
+ \le C' e^{-c(b-b_0)\lambda^{1/3}} .
+\end{equation}
+The other tail is uniformly small by \eqref{eq:airybnd}.
+Consequently $H\ge0$ on $X\le-b$ and $\int H_-\ge1/2$.
+In particular $\int H\le0$ and $H$ is nonzero.
+
+\subsection{A one-sided averaging argument}
+Choose $\delta>0$ such that $\xi_1+2\delta<-b$.
+Take $\psi\in C_c^\infty((\delta,2\delta))$ nonnegative of
+integral one and put
+\[
+ K(z)=\int\psi(s)H(z+s)\,\dd s,\qquad
+ B(w)=\int e^{-sw}\psi(s)\,\dd s .
+\]
+Then $K$ has representation \eqref{eq:airyrepr} with $P$ replaced
+by $PB$, $\int_\R K=\int_\R H\le0$, and $K(\xi_j)\ge0$ for
+every $j$. For every integer $N\ge0$, integration by parts gives
+\[
+ |B(w)|\le C_N e^{-\delta\real w}(1+|w|)^{-N}
+                           \quad(\real w\ge0).
+\]
+
+We claim that
+\begin{equation}\label{eq:quad}
+ \int_\R K(x)\,\dd x=\sum_{j\ge1}\frac{K(\xi_j)}{\Ai'(\xi_j)^2}.
+\end{equation}
+In the upper half-plane consider
+$m(z)=\pi(\Bi(z)/\Ai(z)-i)$. By the Airy Wronskian and zero
+locations its only poles in the closed upper half-plane are the
+simple poles at $\xi_j$, with residues $-1/\Ai'(\xi_j)^2$.
+For radii $\rho\to\infty$ chosen by
+$2\rho^{3/2}/3+\pi/4=(k+1/2)\pi$ we have on the upper semicircle
+\begin{equation}\label{eq:AiRatio}
+ |m(z)|\le C\exp\left(\tfrac43\real z^{3/2}\right)
+\end{equation}
+with the power taken from above. Here are details of the uniform
+bound. The numerator uses
+$\Bi(z)-i\Ai(z)=2e^{-i\pi/6}\Ai(ze^{-2\pi i/3})$,
+whose rotated argument lies in $[-2\pi/3,\pi/3]$. Away from a fixed
+small sector about the negative real axis, the exponential Airy
+asymptotic gives \eqref{eq:AiRatio} directly. Inside that sector
+the denominator is
+\[
+ \pi^{-1/2}(-z)^{-1/4}
+ \left(\sin q+O(\rho^{-3/2}e^{|\imag q|})\right),
+ \qquad q=\tfrac23(-z)^{3/2}+\pi/4.
+\]
+If $|\imag q|\ge1$, $|\sin q|$ is comparable to $e^{|\imag q|}$.
+Otherwise the angle differs from $\pi$ by $O(\rho^{-3/2})$, so
+$\real q$ differs from its endpoint value by $O(\rho^{-3/2})$.
+The chosen endpoint gives a uniform lower bound for the sine.
+Since $|\imag q|=-\tfrac23\real z^{3/2}$ there, this proves
+\eqref{eq:AiRatio} throughout. The Airy statements used here are
+\cite[9.2.7, 9.2.11, 9.7.5, 9.7.9 and Section 9.9]{DLMF}.
+
+To bound the integral of $Km$ over the arc, put
+$\sqrt z=A_*+iD_*$ with $A_*>0$, $D_*\ge0$, away from the left
+endpoint. In \eqref{eq:airyrepr} choose $w=2A_*+iy$.
+The identity
+\[
+ \real(w^3/12-zw)=-\tfrac43\real z^{3/2}
+                         -\tfrac{A_*}2(y-2D_*)^2
+\]
+bounds $|K(z)m(z)|$ by
+\[
+ C_N e^{-2\delta A_*}\int_\R e^{-A_*(y-2D_*)^2/2}
+                      (1+2A_*+|y|)^{-N}\,\dd y .
+\]
+The part $A_*\ge\sqrt\rho/2$ has vanishing integral including
+arc length. Else $D_*\ge\sqrt{3\rho}/2$. For $|y|\le D_*$ the
+inner integral is $O(e^{-c A_*\rho})$ if $N>1$. For $|y|>D_*$
+it is $O(\rho^{-N/2} A_*^{-1/2})$. Since
+$|\dd z|=2\rho|\dd A_*|/D_*$ on this part, the integrated bound is
+$O(\rho^{-1/2})+O(\rho^{(1-N)/2})$, tending to zero.
+
+Follow the real line from $-\rho$ to $\rho$, detouring clockwise
+on small upper semicircles about the poles, and then return on the
+large arc. The contour encloses no pole. Take imaginary parts and
+first shrink the small semicircles at fixed $\rho$. On the straight
+segments the imaginary part integrates to $-\pi\int_{-\rho}^\rho K$
+in the limit, and the detours contribute
+$\pi K(\xi_j)/\Ai'(\xi_j)^2$ each. Letting $\rho$ increase along
+the chosen sequence gives \eqref{eq:quad}. The series has
+nonnegative terms. Since $\int K\le0$, $K(\xi_1)=0$ in particular.
+But $H(\xi_1+s)$ is nonnegative on the averaging interval, so
+it vanishes on an open subinterval where $\psi>0$. Analyticity
+contradicts $H\ne0$. This proves Theorem~\ref{th:negative}.
+
+\subsection{Relation to the nonpositive set}
+For $s\in\{-1,1\}$ consider nonzero real radial $g$ with
+$\widehat g=s g$ and $g(0)=0$. Now $A=D$ and $\int g=0$.
+Let $R_{n,s}^<$ and $R_{n,s}^{\le}$ denote the infima of
+$(|E|/V_n)^{1/n}$ in this class for $E=\{g<0\}$ and $\{g\le0\}$
+respectively. The lower bound just proved applies to both, by
+choosing approximating sequences. For the matching upper comparison
+we explicitly invoke two preprints. Lewis
+\cite[Theorem 5.2 with $m=1$ and Corollary 5.9]{Lewis} gives the
+last-sign threshold $A_s(n)$ with
+\[
+ A_s(n)^2/2=\lambda/\pi^2+
+       \frac{|\xi_1|}{(\pi^2\sqrt3)^{2/3}}\lambda^{1/3}+O(1).
+\]
+For each radius strictly above $A_s(n)$, Xu \cite[Corollary 2]{Xu}
+gives a real radial Schwartz eigenfunction with zero value at zero
+and strict positivity on that exterior. The strict inequality handles
+a possible zero set of positive volume. Thus
+$R_{n,s}^<\le R_{n,s}^{\le}\le A_s(n)$. Together with the independent
+lower bound, these cited results imply for either choice $R_{n,s}$
+that
+\[
+ \pi R_{n,s}^2=\lambda\tau+\beta|\xi_1|\lambda^{1/3}
+                  +o(\lambda^{1/3}).
+\]
+This comparison uses the cited threshold theorem as an external
+input. We do not verify the full expansions of \cite{Lewis}.
+Problem 1.5 of \cite{Ed2} concerns the nonpositive set without
+the radial restriction. Angular cancellation could destroy the
+negative mass in our proof, and \eqref{eq:escape} also uses a
+pointwise estimate from radiality. The nonradial question remains.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The accompanying numerical checks evaluate the constants, test the transition and saddle estimates, and examine cancellation in Airy quadrature. They do not certify any asymptotic or global sign claim. The comparison for the nonpositive set explicitly uses recent preprints for its upper bound.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\bibitem{CG} H. Cohn and F. Gon\c{c}alves.
+An optimal uncertainty principle in twelve dimensions via modular forms.
+\emph{Invent. Math.} \textbf{217} (2019), 799--831.
+\doi{10.1007/s00222-019-00875-4}.
+\bibitem{DLP} N. Costa Dias, F. Luef and J. N. Prata.
+On Wigdersons' approach to the uncertainty principle.
+\emph{J. Math. Pures Appl.} \textbf{198} (2025), 103689.
+\doi{10.1016/j.matpur.2025.103689}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/9}{Chapter 9. Airy and related functions}.
+\bibitem{Ed1} R. Edwin.
+Fourier inequalities and sign uncertainty.
+\emph{Proc. Amer. Math. Soc.} \textbf{154} (2026), 3329--3338.
+\doi{10.1090/proc/17619}. \arxiv{2505.15994v2}.
+\bibitem{Ed2} R. Edwin.
+Fourier inequalities and sign uncertainty II.
+\arxiv{2611.08224v4}.
+\bibitem{GOR} F. Gon\c{c}alves, D. Oliveira e Silva and J. P. G. Ramos.
+On regularity and mass concentration phenomena for the sign uncertainty
+principle. \emph{J. Geom. Anal.} \textbf{31} (2021), 6080--6101.
+\doi{10.1007/s12220-020-00519-7}.
+\bibitem{Lewis} A. Lewis.
+Soft-edge extremal theory for Fourier sign uncertainty and the Cohn--Elkies bound.
+\href{https://hexagonmath.org/pdf/2612.00838v2}{Hexagon Math 2612.00838v2}.
+\bibitem{OAI} OpenAI.
+\href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Ten advances in mathematics and theoretical computer science}.
+Research report, Chapter 1.
+\bibitem{WW} A. Wigderson and Y. Wigderson.
+The uncertainty principle: variations on a theme.
+\emph{Bull. Amer. Math. Soc.} \textbf{58} (2021), 225--261.
+\doi{10.1090/bull/1715}.
+\bibitem{Xu} Z. Xu.
+Regularity and sharp constants in the Fourier sign uncertainty principle.
+\arxiv{2612.29909v1}.
+\end{thebibliography}
+
+\end{document}
